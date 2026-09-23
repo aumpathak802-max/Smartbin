@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # 🌱 Smart Bin — Eco Reco Points & Waste Management Platform
 
 A web application for the **Smart Bin** eco-initiative that records waste disposals with exact date/time timestamps, rewards users with **reco points** for **Plastic**, **Tin**, and **Paper** waste, provides rewards priced in **Indian Rupees (₹ INR)**, and stores all data securely on **localhost**.
@@ -84,3 +85,6 @@ Smart bin/
    - 📄 *Paper Waste (200 gm) (+20 reco pts)*
    - 📄 *Paper Waste (500 gm) (+50 reco pts)*
 3. Watch the celebration pop-up award points, record the date and time, and instantly update your balance and history!
+=======
+# Smartbin
+>>>>>>> 378bc5e23cea8d7c9248b2ab92891bc35706a4c2
