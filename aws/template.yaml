@@ -1,0 +1,118 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Transform: AWS::Serverless-2016-10-31
+Description: Smart Bin IoT & Rewards AWS Serverless Stack (API Gateway + Lambda + DynamoDB)
+
+Globals:
+  Function:
+    Timeout: 10
+    MemorySize: 256
+    Runtime: python3.11
+  Api:
+    Cors:
+      AllowMethods: "'OPTIONS,GET,POST,PUT,DELETE'"
+      AllowHeaders: "'Content-Type,X-Amz-Date,Authorization,X-Api-Key,X-Amz-Security-Token'"
+      AllowOrigin: "'*'"
+
+Resources:
+  # ========================================================
+  # Amazon DynamoDB Tables
+  # ========================================================
+  UsersTable:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      TableName: SmartBinUsers
+      BillingMode: PAY_PER_REQUEST
+      AttributeDefinitions:
+        - AttributeName: userId
+          AttributeType: S
+      KeySchema:
+        - AttributeName: userId
+          KeyType: HASH
+
+  DisposalsTable:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      TableName: SmartBinDisposals
+      BillingMode: PAY_PER_REQUEST
+      AttributeDefinitions:
+        - AttributeName: userId
+          AttributeType: S
+        - AttributeName: timestamp
+          AttributeType: S
+      KeySchema:
+        - AttributeName: userId
+          KeyType: HASH
+        - AttributeName: timestamp
+          KeyType: RANGE
+
+  RedemptionsTable:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      TableName: SmartBinRedemptions
+      BillingMode: PAY_PER_REQUEST
+      AttributeDefinitions:
+        - AttributeName: userId
+          AttributeType: S
+        - AttributeName: voucherCode
+          AttributeType: S
+      KeySchema:
+        - AttributeName: userId
+          KeyType: HASH
+        - AttributeName: voucherCode
+          KeyType: RANGE
+
+  # ========================================================
+  # AWS Lambda Function
+  # ========================================================
+  SmartBinBackendFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      CodeUri: .
+      Handler: lambda_handler.lambda_handler
+      Environment:
+        Variables:
+          USERS_TABLE: !Ref UsersTable
+          DISPOSALS_TABLE: !Ref DisposalsTable
+          REDEMPTIONS_TABLE: !Ref RedemptionsTable
+      Policies:
+        - DynamoDBCrudPolicy:
+            TableName: !Ref UsersTable
+        - DynamoDBCrudPolicy:
+            TableName: !Ref DisposalsTable
+        - DynamoDBCrudPolicy:
+            TableName: !Ref RedemptionsTable
+      Events:
+        HealthCheck:
+          Type: Api
+          Properties:
+            Path: /health
+            Method: GET
+        RecordDisposal:
+          Type: Api
+          Properties:
+            Path: /disposal
+            Method: POST
+        RedeemReward:
+          Type: Api
+          Properties:
+            Path: /redeem
+            Method: POST
+        SyncUser:
+          Type: Api
+          Properties:
+            Path: /user
+            Method: ANY
+
+# ========================================================
+# Stack Outputs
+# ========================================================
+Outputs:
+  SmartBinApiEndpoint:
+    Description: "Copy this URL and paste it into the Smart Bin website's AWS Cloud Settings panel:"
+    Value: !Sub "https://${ServerlessRestApi}.execute-api.${AWS::Region}.amazonaws.com/Prod"
+  DisposalsTableName:
+    Description: "DynamoDB Disposals Table"
+    Value: !Ref DisposalsTable
+  UsersTableName:
+    Description: "DynamoDB Users Table"
+    Value: !Ref UsersTable

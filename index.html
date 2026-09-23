@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Smart Bin — Eco Reco Points & Waste Management</title>
+  
+  <!-- Google Fonts: Poppins -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <!-- HTML5-QRCode Scanner Library CDN -->
+  <script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
+
+  <!-- Custom Stylesheet -->
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- =========================================================
+       NAVIGATION BAR
+       ========================================================= -->
+  <header class="smartbin-navbar">
+    <div class="nav-container">
+      <a href="#dashboard" class="nav-brand" data-nav-target="dashboard">
+        <div class="brand-icon-box">
+          <i class="fa-solid fa-recycle"></i>
+        </div>
+        <div class="brand-title-group">
+          <h1>Smart Bin</h1>
+          <span class="brand-tagline">Localhost Waste Ledger</span>
+        </div>
+      </a>
+
+      <!-- Desktop Nav Links -->
+      <nav class="nav-links" id="main-nav-links">
+        <a href="#dashboard" class="nav-link active" data-nav-target="dashboard">
+          <i class="fa-solid fa-chart-pie"></i> Dashboard
+        </a>
+        <a href="#scanner" class="nav-link" data-nav-target="scanner">
+          <i class="fa-solid fa-qrcode"></i> Scan QR
+        </a>
+        <a href="#history" class="nav-link" data-nav-target="history">
+          <i class="fa-solid fa-clock-rotate-left"></i> Disposal History
+        </a>
+        <a href="#rewards" class="nav-link" data-nav-target="rewards">
+          <i class="fa-solid fa-gift"></i> Rewards (₹ INR)
+        </a>
+        <a href="#rules" class="nav-link" data-nav-target="rules">
+          <i class="fa-solid fa-circle-info"></i> Rules & Storage
+        </a>
+      </nav>
+
+      <!-- Right Action Items -->
+      <div class="nav-actions">
+        <!-- Localhost Storage Indicator -->
+        <span class="header-cloud-status status-active" title="All data is stored directly on your Localhost storage">
+          <i class="fa-solid fa-hard-drive"></i> <span>Localhost Active</span>
+        </span>
+
+        <!-- User Points Pill -->
+        <div class="nav-user-pill">
+          <span class="ui-user-name">Aarav Sharma</span>
+          <span class="nav-user-points"><i class="fa-solid fa-coins"></i> <span class="ui-user-points">85</span> reco pts</span>
+        </div>
+
+        <!-- Mobile Menu Toggle Button -->
+        <button class="mobile-menu-btn" id="btn-mobile-nav-toggle" aria-label="Toggle navigation">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- =========================================================
+       MAIN APPLICATION VIEWS (TAB PANES)
+       ========================================================= -->
+  <main class="main-content">
+
+    <!-- -------------------------------------------------------
+         VIEW 1: DASHBOARD
+         ------------------------------------------------------- -->
+    <section id="pane-dashboard" class="tab-pane active">
+      <!-- Hero Banner -->
+      <div class="dashboard-hero">
+        <div class="hero-top">
+          <div class="hero-welcome">
+            <h2>Welcome back, <span class="ui-user-name">Aarav</span>! 👋</h2>
+            <p>Dispose of Plastic, Tin, and Paper waste to earn reco points and redeem Indian brand vouchers (₹).</p>
+          </div>
+          <div class="hero-eco-badge">
+            <i class="fa-solid fa-award"></i>
+            <span class="ui-user-tier">Green Guardian</span>
+          </div>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-icon"><i class="fa-solid fa-coins"></i></div>
+            <div class="stat-info">
+              <div class="stat-value ui-user-points">85</div>
+              <div class="stat-label">Reco Points</div>
+            </div>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-icon"><i class="fa-solid fa-trash-can-arrow-up"></i></div>
+            <div class="stat-info">
+              <div class="stat-value ui-user-items">11</div>
+              <div class="stat-label">Items Recycled</div>
+            </div>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-icon"><i class="fa-solid fa-leaf"></i></div>
+            <div class="stat-info">
+              <div class="stat-value ui-user-co2">4.6 kg</div>
+              <div class="stat-label">CO₂ Offset</div>
+            </div>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-icon"><i class="fa-solid fa-fire-flame-curved"></i></div>
+            <div class="stat-info">
+              <div class="stat-value ui-user-streak">4 Days</div>
+              <div class="stat-label">Eco Streak</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Live Points System Summary Banner -->
+      <div style="background: white; border: 1px solid var(--border-color); border-radius: var(--radius-md); padding: 1.25rem 1.5rem; margin-bottom: 2rem; box-shadow: var(--shadow-sm); display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem;">
+        <div style="font-weight: 700; font-size: 0.95rem; display: flex; align-items: center; gap: 0.5rem;">
+          <i class="fa-solid fa-circle-check text-primary"></i> Current Waste Points Rates:
+        </div>
+        <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
+          <span style="background: #e0f2fe; color: #0284c7; padding: 0.35rem 0.8rem; border-radius: var(--radius-full); font-size: 0.82rem; font-weight: 600;">
+            <i class="fa-solid fa-bottle-water"></i> Plastic Bottle: <strong>5 reco pts</strong> / bottle
+          </span>
+          <span style="background: #fef3c7; color: #b45309; padding: 0.35rem 0.8rem; border-radius: var(--radius-full); font-size: 0.82rem; font-weight: 600;">
+            <i class="fa-solid fa-cubes-stacked"></i> Tin: <strong>10 reco pts</strong> / tin
+          </span>
+          <span style="background: #d1fae5; color: #059669; padding: 0.35rem 0.8rem; border-radius: var(--radius-full); font-size: 0.82rem; font-weight: 600;">
+            <i class="fa-solid fa-newspaper"></i> Paper: <strong>10 reco pts</strong> / 100 gm
+          </span>
+        </div>
+      </div>
+
+      <!-- Quick Action Cards -->
+      <div class="quick-action-cards">
+        <div class="action-card">
+          <div>
+            <div class="action-card-header">
+              <div class="action-card-icon action-icon-green">
+                <i class="fa-solid fa-qrcode"></i>
+              </div>
+              <div>
+                <h3>Deposit & Scan QR</h3>
+                <small class="text-muted">Plastic, Tin & Paper Waste</small>
+              </div>
+            </div>
+            <p>Scan the QR tag mounted on your nearest Smart Bin chute or use the simulator to collect reco points instantly.</p>
+          </div>
+          <button class="btn btn-primary" data-nav-target="scanner">
+            <i class="fa-solid fa-camera"></i> Launch QR Scanner
+          </button>
+        </div>
+
+        <div class="action-card">
+          <div>
+            <div class="action-card-header">
+              <div class="action-card-icon action-icon-blue">
+                <i class="fa-solid fa-gift"></i>
+              </div>
+              <div>
+                <h3>Redeem Vouchers (₹)</h3>
+                <small class="text-muted">Indian partner brands</small>
+              </div>
+            </div>
+            <p>Exchange reco points for Chai/Coffee, ₹50 Grocery discounts, ₹30 Metro travel passes, and sustainable clothing coupons.</p>
+          </div>
+          <button class="btn btn-secondary" data-nav-target="rewards">
+            <i class="fa-solid fa-basket-shopping"></i> Browse Rewards (₹)
+          </button>
+        </div>
+
+        <div class="action-card">
+          <div>
+            <div class="action-card-header">
+              <div class="action-card-icon action-icon-aws" style="background: #ecfdf5; color: var(--primary);">
+                <i class="fa-solid fa-hard-drive"></i>
+              </div>
+              <div>
+                <h3>Localhost Storage</h3>
+                <small class="text-muted">100% Private & Persistent</small>
+              </div>
+            </div>
+            <p>All points, disposal records with date/time, and redeemed vouchers are saved directly to your local host storage.</p>
+          </div>
+          <button class="btn btn-secondary" data-nav-target="history">
+            <i class="fa-solid fa-clock-rotate-left"></i> View History
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- -------------------------------------------------------
+         VIEW 2: QR SCANNER
+         ------------------------------------------------------- -->
+    <section id="pane-scanner" class="tab-pane">
+      <div class="scanner-container">
+        <!-- Left: Live Camera Viewport -->
+        <div class="scanner-viewport-card">
+          <div class="scanner-header">
+            <div class="scanner-title-area">
+              <h3><i class="fa-solid fa-camera text-primary"></i> Smart Bin QR Scanner</h3>
+              <p class="text-muted" style="font-size: 0.82rem;">Scan the code on the Smart Bin for Plastic, Tin, or Paper</p>
+            </div>
+            <select id="scanner-camera-select" class="select-filter" style="display:none;"></select>
+          </div>
+
+          <!-- Video viewport -->
+          <div class="scanner-camera-box">
+            <div id="qr-reader"></div>
+            <div class="scanner-overlay-hud"></div>
+          </div>
+
+          <div class="scanner-status-bar" id="scanner-status-text">
+            Camera is idle. Click "Start Camera" to scan a bin code.
+          </div>
+
+          <div class="scanner-controls">
+            <button id="btn-start-scanner" class="btn btn-primary">
+              <i class="fa-solid fa-video"></i> Start Camera
+            </button>
+            <button id="btn-stop-scanner" class="btn btn-secondary" style="display:none;">
+              <i class="fa-solid fa-stop"></i> Pause Camera
+            </button>
+          </div>
+
+          <div style="margin-top: 1.5rem; border-top: 1px solid var(--border-subtle); padding-top: 1.25rem;">
+            <label class="form-label"><i class="fa-solid fa-image"></i> Or Upload QR Image from Device:</label>
+            <input type="file" id="qr-file-input" accept="image/*" class="form-input" />
+          </div>
+        </div>
+
+        <!-- Right: Interactive Sample QR Simulator -->
+        <div class="scanner-sidebar-card">
+          <h4 class="sim-box-title">
+            <i class="fa-solid fa-flask-vial text-primary"></i> Instant Waste Deposit Simulator
+          </h4>
+          <p class="sim-box-desc">
+            Test immediate reco points calculation according to waste rules (Plastic, Tin, Paper) with 1 click:
+          </p>
+
+          <div class="sim-chips-container" id="simulator-chips-container">
+            <!-- Populated via scanner.js -->
+          </div>
+
+          <div style="background: var(--bg-main); padding: 1.25rem; border-radius: var(--radius-md); border: 1px solid var(--border-color);">
+            <h5 style="font-size: 0.88rem; font-weight: 700; margin-bottom: 0.4rem;">
+              <i class="fa-solid fa-scale-balanced text-primary"></i> Disposal Points Rules:
+            </h5>
+            <ul style="font-size: 0.82rem; color: var(--text-muted); padding-left: 1.2rem; line-height: 1.6;">
+              <li><strong>Plastic Bottles:</strong> Earns <strong>5 reco points</strong> per bottle.</li>
+              <li><strong>Tin / Metal Cans:</strong> Earns <strong>10 reco points</strong> per tin.</li>
+              <li><strong>Paper Waste:</strong> Earns <strong>10 reco points</strong> per 100 gm waste.</li>
+              <li>Every disposal records the exact date, time, and persists directly to localhost.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- -------------------------------------------------------
+         VIEW 3: DISPOSAL HISTORY
+         ------------------------------------------------------- -->
+    <section id="pane-history" class="tab-pane">
+      <div class="history-container">
+        <div class="history-toolbar">
+          <div>
+            <h3 style="font-size: 1.35rem; font-weight: 700; display:flex; align-items:center; gap:0.5rem;">
+              <i class="fa-solid fa-clock-rotate-left text-primary"></i> Disposal Date & Time Audit History
+            </h3>
+            <p class="text-muted" style="font-size: 0.82rem;">Chronological log of Plastic, Tin, and Paper waste stored on localhost</p>
+          </div>
+
+          <div style="display:flex; gap: 0.5rem; align-items:center;">
+            <button class="btn btn-secondary btn-sm" id="btn-export-history">
+              <i class="fa-solid fa-file-csv"></i> Export CSV
+            </button>
+            <button class="btn btn-secondary btn-sm" id="btn-clear-history">
+              <i class="fa-solid fa-rotate-left"></i> Reset Demo Records
+            </button>
+          </div>
+        </div>
+
+        <!-- Filter & Search Bar (Plastic, Tin, Paper only) -->
+        <div class="history-toolbar">
+          <div class="history-search-group">
+            <input type="text" id="history-search-input" class="input-search" placeholder="Search by item, bin, or date..." />
+            <select id="history-category-filter" class="select-filter">
+              <option value="ALL">All Categories (Plastic, Tin, Paper)</option>
+              <option value="Plastic">Plastic (5 reco pts/bottle)</option>
+              <option value="Tin">Tin (10 reco pts/tin)</option>
+              <option value="Paper">Paper (10 reco pts/100gm)</option>
+            </select>
+          </div>
+          <div>
+            <span class="badge-status badge-local-only" id="history-total-count">0 records</span>
+          </div>
+        </div>
+
+        <!-- Table View -->
+        <div class="history-table-wrapper">
+          <table class="history-table">
+            <thead>
+              <tr>
+                <th>Date & Time</th>
+                <th>Item & Category</th>
+                <th>Smart Bin Station</th>
+                <th>Reco Points & CO₂ Saved</th>
+                <th>Storage</th>
+              </tr>
+            </thead>
+            <tbody id="history-table-body">
+              <!-- Populated by history.js -->
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Empty State -->
+        <div id="history-empty-state" style="display:none; text-align:center; padding: 3rem 1rem;">
+          <i class="fa-solid fa-box-open" style="font-size: 2.5rem; color: var(--text-light); margin-bottom: 0.75rem;"></i>
+          <p class="text-muted">No disposal records match your filter criteria.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- -------------------------------------------------------
+         VIEW 4: SPONSORS & REWARDS (INR ONLY)
+         ------------------------------------------------------- -->
+    <section id="pane-rewards" class="tab-pane">
+      <div class="rewards-header-banner">
+        <div>
+          <h2 style="font-size: 1.6rem; font-weight: 700; margin-bottom: 0.25rem;">Partner Sponsors & Rewards (₹ INR)</h2>
+          <p style="opacity: 0.85; font-size: 0.9rem;">Redeem your reco points for Indian partner brand vouchers and travel credits.</p>
+        </div>
+        <div class="rewards-points-box">
+          <small style="opacity: 0.8; text-transform: uppercase; font-size: 0.72rem; letter-spacing: 0.05em;">Your Balance</small>
+          <div style="font-size: 1.8rem; font-weight: 800; color: #a7f3d0;">
+            <i class="fa-solid fa-coins"></i> <span class="ui-user-points">85</span> reco pts
+          </div>
+        </div>
+      </div>
+
+      <!-- Sponsors Grid -->
+      <div class="sponsors-grid" id="sponsors-grid-container">
+        <!-- Populated by rewards.js -->
+      </div>
+
+      <!-- My Redeemed Vouchers Wallet -->
+      <div class="wallet-section">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.25rem;">
+          <h3><i class="fa-solid fa-wallet text-primary"></i> My Active INR (₹) Vouchers</h3>
+          <span class="badge-status badge-aws-synced" id="wallet-vouchers-count">0 Active</span>
+        </div>
+
+        <div class="vouchers-wallet-list" id="vouchers-wallet-list">
+          <!-- Populated by rewards.js -->
+        </div>
+
+        <div id="vouchers-empty-state" style="text-align: center; padding: 2.5rem; color: var(--text-muted);">
+          <i class="fa-solid fa-ticket-simple" style="font-size: 2rem; color: var(--text-light); margin-bottom: 0.5rem;"></i>
+          <p>No redeemed vouchers yet. Recycle Plastic, Tin, or Paper to collect reco points!</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- -------------------------------------------------------
+         VIEW 5: RULES & LOCALHOST STORAGE
+         ------------------------------------------------------- -->
+    <section id="pane-rules" class="tab-pane">
+      <div class="aws-container">
+        <!-- Left: Waste Policy Details -->
+        <div class="aws-card">
+          <div class="aws-header-brand">
+            <div class="aws-brand-icon" style="background: var(--primary-light); color: var(--primary);">
+              <i class="fa-solid fa-scale-balanced"></i>
+            </div>
+            <div>
+              <h3 style="font-size: 1.3rem; font-weight: 700;">Smart Bin Waste Disposal Rules</h3>
+              <p class="text-muted" style="font-size: 0.85rem;">Official guidelines for recycling and point allotment</p>
+            </div>
+          </div>
+
+          <div style="display:flex; flex-direction:column; gap:1.25rem; margin-top: 1.5rem;">
+            <div style="background: #f0fdf4; border: 1px solid #bbf7d0; border-radius: var(--radius-md); padding: 1.25rem;">
+              <div style="display:flex; align-items:center; gap:0.6rem; color: #166534; font-weight:700; font-size:1.05rem; margin-bottom:0.4rem;">
+                <i class="fa-solid fa-bottle-water"></i> 1. Plastic Waste
+              </div>
+              <p style="font-size: 0.85rem; color: #14532d; line-height: 1.5;">
+                <strong>Rate:</strong> <strong>5 reco points</strong> for each plastic bottle.<br />
+                Applicable on clean beverage bottles, PET water bottles, and plastic containers.
+              </p>
+            </div>
+
+            <div style="background: #fffbeb; border: 1px solid #fde68a; border-radius: var(--radius-md); padding: 1.25rem;">
+              <div style="display:flex; align-items:center; gap:0.6rem; color: #92400e; font-weight:700; font-size:1.05rem; margin-bottom:0.4rem;">
+                <i class="fa-solid fa-cubes-stacked"></i> 2. Tin Waste
+              </div>
+              <p style="font-size: 0.85rem; color: #78350f; line-height: 1.5;">
+                <strong>Rate:</strong> <strong>10 reco points</strong> for each tin / metal can.<br />
+                Applicable on beverage cans, food tins, and clean metallic food containers.
+              </p>
+            </div>
+
+            <div style="background: #eff6ff; border: 1px solid #bfdbfe; border-radius: var(--radius-md); padding: 1.25rem;">
+              <div style="display:flex; align-items:center; gap:0.6rem; color: #1e40af; font-weight:700; font-size:1.05rem; margin-bottom:0.4rem;">
+                <i class="fa-solid fa-newspaper"></i> 3. Paper Waste
+              </div>
+              <p style="font-size: 0.85rem; color: #1e3a8a; line-height: 1.5;">
+                <strong>Rate:</strong> <strong>10 reco points</strong> for each 100 gm waste.<br />
+                Applicable on newspapers, corrugated cardboard, notebooks, cartons, and shredded paper.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Localhost Storage Specifications -->
+        <div class="aws-card">
+          <h4 style="font-size: 1.15rem; font-weight: 700; margin-bottom: 1rem;">
+            <i class="fa-solid fa-hard-drive text-primary"></i> Localhost Data Storage
+          </h4>
+          <p class="text-muted" style="font-size: 0.85rem; margin-bottom: 1.25rem;">
+            All your reco points, disposal timestamps, and redeemed INR (₹) coupons are stored directly on your <strong>Localhost</strong>:
+          </p>
+
+          <div class="aws-arch-step">
+            <div class="arch-number" style="background: var(--primary); color: white;">1</div>
+            <div class="arch-info">
+              <h4>Browser Local Storage</h4>
+              <p>Keys <code>smartbin_user_profile</code>, <code>smartbin_disposal_history</code>, and <code>smartbin_user_vouchers</code> are stored offline in your browser.</p>
+            </div>
+          </div>
+
+          <div class="aws-arch-step">
+            <div class="arch-number" style="background: var(--primary); color: white;">2</div>
+            <div class="arch-info">
+              <h4>Localhost Server Integration</h4>
+              <p>You can run <code>python server.py</code> or <code>python -m http.server 8000</code> to host it locally at <code>http://localhost:8000</code>.</p>
+            </div>
+          </div>
+
+          <div class="aws-arch-step">
+            <div class="arch-number" style="background: var(--primary); color: white;">3</div>
+            <div class="arch-info">
+              <h4>Data Safety & Privacy</h4>
+              <p>Zero external telemetry required — everything runs seamlessly on your local machine.</p>
+            </div>
+          </div>
+
+          <div style="margin-top: 1.5rem; display:flex; gap:0.5rem;">
+            <button class="btn btn-secondary w-100" id="btn-edit-profile">
+              <i class="fa-solid fa-user-pen"></i> Edit Profile Name
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- =========================================================
+       MODALS
+       ========================================================= -->
+
+  <!-- Scan Success Celebration Modal -->
+  <div class="modal-backdrop" id="modal-scan-celebration">
+    <div class="modal-box">
+      <div class="celebration-icon-circle">
+        <i class="fa-solid fa-recycle"></i>
+      </div>
+      <h3 style="font-size: 1.4rem; font-weight: 800; margin-bottom: 0.25rem;">Deposit Verified!</h3>
+      <p class="text-muted" style="font-size: 0.88rem;">Thank you for recycling with Smart Bin.</p>
+
+      <div class="celebration-points-hero" id="modal-scan-points-pts">+5 reco pts</div>
+
+      <div style="background: var(--bg-main); padding: 1rem; border-radius: var(--radius-md); margin: 1.25rem 0; text-align: left; font-size: 0.85rem;">
+        <div style="display:flex; justify-content:space-between; margin-bottom: 0.4rem;">
+          <span class="text-muted">Item:</span>
+          <strong id="modal-scan-item-name">Plastic Bottle (PET)</strong>
+        </div>
+        <div style="display:flex; justify-content:space-between; margin-bottom: 0.4rem;">
+          <span class="text-muted">Smart Bin:</span>
+          <strong id="modal-scan-bin-name">Metro Gate Green Chute</strong>
+        </div>
+        <div style="display:flex; justify-content:space-between; margin-bottom: 0.4rem;">
+          <span class="text-muted">CO₂ Avoided:</span>
+          <strong style="color: var(--success);" id="modal-scan-co2-saved">0.08 kg CO₂</strong>
+        </div>
+        <div style="display:flex; justify-content:space-between;">
+          <span class="text-muted">Storage:</span>
+          <strong style="color: var(--primary);">Localhost DB</strong>
+        </div>
+      </div>
+
+      <button id="btn-close-celebration" class="btn btn-primary w-100">
+        <i class="fa-solid fa-check"></i> Collect Points
+      </button>
+    </div>
+  </div>
+
+  <!-- Voucher Code Generated Modal -->
+  <div class="modal-backdrop" id="modal-voucher-success">
+    <div class="modal-box">
+      <div class="celebration-icon-circle" style="background: #eff6ff; color: #3b82f6;">
+        <i class="fa-solid fa-gift"></i>
+      </div>
+      <h3 style="font-size: 1.4rem; font-weight: 800; margin-bottom: 0.25rem;">Reward Claimed!</h3>
+      <p class="text-muted" style="font-size: 0.88rem;">Show this voucher code at partner checkout.</p>
+
+      <div class="voucher-highlight-card">
+        <span style="font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.05em; color: #94a3b8;" id="modal-display-sponsor-name">Sponsor Name</span>
+        <h4 style="font-size: 1.05rem; margin: 0.25rem 0;" id="modal-display-reward-title">Reward Title</h4>
+        <div class="voucher-code-large" id="modal-display-voucher-code">INR-SPO-XXXX</div>
+      </div>
+
+      <p style="font-size: 0.78rem; color: var(--text-light); margin-bottom: 1.25rem;" id="modal-display-terms">Terms and conditions apply.</p>
+
+      <div style="display:flex; gap:0.5rem;">
+        <button id="btn-copy-voucher-code" class="btn btn-primary" style="flex:1;">
+          <i class="fa-regular fa-copy"></i> Copy Code
+        </button>
+        <button id="btn-close-voucher-modal" class="btn btn-secondary">
+          Close
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div class="toast-container" id="toast-container"></div>
+
+  <!-- =========================================================
+       FOOTER
+       ========================================================= -->
+  <footer class="smartbin-footer">
+    <div class="footer-content">
+      <p><strong>Smart Bin</strong> — Eco Reco Points & Waste Management Platform</p>
+      <p style="margin-top: 0.25rem; font-size: 0.75rem; color: var(--text-light);">
+        Plastic (5 reco pts) • Tin (10 reco pts) • Paper (10 reco pts / 100 gm) • Stored on Localhost • Prices in INR (₹)
+      </p>
+    </div>
+  </footer>
+
+  <!-- =========================================================
+       SCRIPTS
+       ========================================================= -->
+  <script src="js/data.js"></script>
+  <script src="js/scanner.js"></script>
+  <script src="js/history.js"></script>
+  <script src="js/rewards.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
